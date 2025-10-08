@@ -1,0 +1,217 @@
+/* Container */
+.list-product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 18px;
+  border-radius: 6px;
+  background: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0 6px 18px rgba(22, 26, 29, 0.04);
+  color: #222;
+}
+
+/* Page title */
+.list-product > h1 {
+  width: 100%;
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Shared grid for header and rows (matches your JSX order) */
+/* Columns: image | title | old price | new price | category | remove */
+.listproduct-format-main {
+  display: grid;
+  grid-template-columns: 80px 3fr 1fr 1fr 1fr 60px;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 6px;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: #454545;
+  font-weight: 600;
+}
+
+/* Style specifically the header (the first .listproduct-format-main inside .list-product) */
+.list-product > .listproduct-format-main:first-of-type {
+  border-bottom: 1px solid #efefef;
+  background: transparent;
+}
+
+/* Container for the list rows */
+.listproduct-allproducts {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px; /* scroll if too many rows */
+  overflow: auto;
+  padding-right: 6px; /* avoid content hidden under scrollbar */
+  box-sizing: border-box;
+}
+
+/* Each product row (you add class 'listproduct' in JSX) */
+.listproduct {
+  padding: 10px 6px;
+  border-radius: 8px;
+  align-items: center;
+  transition: background 0.12s ease, transform 0.08s ease;
+  background: #fff;
+}
+
+/* subtle zebra */
+.listproduct:nth-child(odd) {
+  background: #fbfbfb;
+}
+
+/* hover */
+.listproduct:hover {
+  background: #f6f8fa;
+  transform: translateY(-1px);
+}
+
+/* Product image (your JSX uses class 'listproduct-product-icon') */
+.listproduct-product-icon,
+.list-product-icon { /* include the old name just in case */
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Text columns (best-effort spacing) */
+.listproduct-format-main p,
+.listproduct-format-main div,
+.listproduct-format-main span {
+  margin: 0;
+  padding: 0;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+/* Price and category specifics */
+.listproduct-format-main p:nth-child(3) { /* old price */
+  color: #9b9b9b;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.listproduct-format-main p:nth-child(4) { /* new price */
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.listproduct-format-main p:nth-child(5) { /* category */
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+/* Remove icon */
+.listproduct-remove-icon {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.12s ease;
+}
+
+.listproduct-remove-icon:hover {
+  transform: scale(1.08);
+}
+
+/* style the <hr /> you place above the list */
+.listproduct-allproducts > hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 0;
+}
+
+/* Empty state */
+.empty {
+  padding: 20px;
+  color: #666;
+  text-align: center;
+}
+
+/* ================= Responsive ================= */
+
+/* Medium screens: reduce gaps & font-size */
+@media (max-width: 1024px) {
+  .listproduct-format-main {
+    gap: 10px;
+    font-size: 14px;
+    grid-template-columns: 72px 3fr 1fr 1fr 1fr 56px;
+  }
+
+  .listproduct-product-icon { width: 64px; height: 64px; }
+}
+
+/* Collapse less-important columns on smaller screens */
+@media (max-width: 800px) {
+  .list-product {
+    padding: 14px;
+    margin: 18px auto;
+  }
+
+  /* Keep image + title + price + remove; hide old price & category */
+  .listproduct-format-main {
+    grid-template-columns: 64px 1fr 1fr 48px; /* 4 columns visible */
+  }
+
+  /* Hide the old-price (3rd) and category (5th) - this affects both header & rows */
+  .listproduct-format-main > :nth-child(3),
+  .listproduct-format-main > :nth-child(5) {
+    display: none;
+  }
+
+  /* Make sure new price appears in the 3rd visible column */
+  .listproduct-format-main > :nth-child(4) {
+    /* it's already the 4th child, but with 3rd hidden, it visually moves */
+  }
+
+  .listproduct-product-icon { width: 58px; height: 58px; }
+  .listproduct-remove-icon { width: 18px; height: 18px; }
+}
+
+/* Small screens: stack content more vertically for readability */
+@media (max-width: 480px) {
+  .listproduct-format-main {
+    grid-template-columns: 56px 1fr 40px; /* image | title | remove */
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  /* Hide old price, new price, category columns to reduce clutter */
+  .listproduct-format-main > :nth-child(3),
+  .listproduct-format-main > :nth-child(4),
+  .listproduct-format-main > :nth-child(5) {
+    display: none;
+  }
+
+  /* Expand title to full width (second column) */
+  .listproduct-format-main > :nth-child(2) {
+    align-self: start;
+  }
+
+  .listproduct-product-icon { width: 52px; height: 52px; }
+}
+
+/* small tweaks to ensure scrollbar won't cover content badly */
+.listproduct-allproducts::-webkit-scrollbar {
+  width: 8px;
+}
+.listproduct-allproducts::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.08);
+  border-radius: 6px;
+}
